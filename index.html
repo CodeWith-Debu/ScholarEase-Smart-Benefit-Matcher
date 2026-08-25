@@ -1,0 +1,3404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ScholarEase - Smart Scholarship Finder</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#5b5ce2;
+    --secondary:#7c5cff;
+    --background:#f6f7ff;
+    --white:#ffffff;
+    --text:#20243a;
+    --muted:#70758a;
+    --green:#20a36a;
+    --border:#e5e6ef;
+}
+
+body{
+    font-family:Arial,Segoe UI,sans-serif;
+    background:var(--background);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+button,
+input,
+select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:70px;
+
+    background:white;
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 6%;
+
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+
+    z-index:100;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:800;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-links a{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.nav-btn{
+    border:1px solid var(--border);
+    background:white;
+    padding:8px 14px;
+    border-radius:20px;
+}
+
+/* ================= APP ================= */
+
+.app{
+    padding-top:70px;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+.slides{
+    display:flex;
+    width:100%;
+
+    transition:
+    transform .55s
+    cubic-bezier(.77,0,.18,1);
+}
+
+.slide{
+    min-width:100%;
+
+    min-height:
+    calc(100vh - 70px);
+
+    padding:45px 7%;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+}
+
+/* ================= HOME ================= */
+
+.hero{
+
+    background:
+
+    radial-gradient(
+        circle at 85% 20%,
+        #e5e2ff,
+        transparent 35%
+    ),
+
+    linear-gradient(
+        135deg,
+        #eef0ff,
+        white
+    );
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero-small{
+    color:var(--primary);
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:
+    clamp(40px,6vw,68px);
+
+    line-height:1.05;
+
+    letter-spacing:-2px;
+
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    max-width:650px;
+
+    color:var(--muted);
+
+    font-size:18px;
+
+    line-height:1.7;
+
+    margin-bottom:30px;
+}
+
+.primary-btn{
+
+    border:0;
+
+    padding:15px 24px;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-weight:bold;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    box-shadow:
+    0 10px 25px
+    rgba(91,92,226,.25);
+
+    transition:.2s;
+}
+
+.primary-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ================= HERO STATS ================= */
+
+.hero-card{
+
+    max-width:650px;
+
+    margin-top:35px;
+
+    display:flex;
+
+    gap:15px;
+
+    padding:22px;
+
+    background:
+    rgba(255,255,255,.9);
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 40px
+    rgba(40,42,90,.09);
+}
+
+.hero-stat{
+
+    flex:1;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    background:#f7f8fd;
+}
+
+.hero-stat b{
+    display:block;
+    font-size:20px;
+}
+
+.hero-stat span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-top{
+
+    max-width:700px;
+
+    width:100%;
+
+    margin:
+    0 auto 30px;
+}
+
+.progress-line{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    position:relative;
+}
+
+.progress-line::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:16px;
+
+    left:30px;
+    right:30px;
+
+    height:3px;
+
+    background:#e2e3ed;
+}
+
+.progress-step{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+}
+
+.progress-circle{
+
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    display:grid;
+
+    place-items:center;
+
+    background:#e2e3ed;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    margin:auto;
+}
+
+.progress-step.active
+.progress-circle{
+
+    background:var(--primary);
+
+    color:white;
+}
+
+.progress-step span{
+
+    display:block;
+
+    margin-top:5px;
+
+    font-size:11px;
+
+    color:var(--muted);
+}
+
+/* ================= FORM ================= */
+
+.form-wrapper{
+
+    width:100%;
+
+    max-width:850px;
+
+    margin:auto;
+}
+
+.form-card{
+
+    background:white;
+
+    border:
+    1px solid var(--border);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    box-shadow:
+    0 15px 45px
+    rgba(47,49,91,.09);
+}
+
+.form-title{
+
+    text-align:center;
+
+    margin-bottom:28px;
+}
+
+.form-title h2{
+
+    font-size:30px;
+
+    margin-bottom:7px;
+}
+
+.form-title p{
+
+    color:var(--muted);
+
+    font-size:14px;
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    1fr 1fr;
+
+    gap:18px;
+}
+
+.field label{
+
+    display:block;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+}
+
+.field input,
+.field select{
+
+    width:100%;
+
+    padding:14px;
+
+    border:
+    1px solid var(--border);
+
+    border-radius:11px;
+
+    outline:none;
+
+    background:white;
+}
+
+.field input:focus,
+.field select:focus{
+
+    border-color:
+    var(--primary);
+
+    box-shadow:
+    0 0 0 3px #eeeeff;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.checkbox{
+
+    display:flex;
+
+    gap:9px;
+
+    align-items:flex-start;
+
+    color:var(--muted);
+
+    font-size:13px;
+}
+
+.checkbox input{
+
+    width:auto;
+
+    margin-top:4px;
+}
+
+/* ================= BUTTONS ================= */
+
+.slide-buttons{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    margin-top:30px;
+}
+
+.back-btn{
+
+    border:0;
+
+    padding:13px 20px;
+
+    border-radius:11px;
+
+    background:#eef0f7;
+
+    color:#4c5064;
+
+    font-weight:bold;
+}
+
+.next-btn{
+
+    border:0;
+
+    padding:13px 23px;
+
+    border-radius:11px;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-weight:bold;
+}
+
+/* ================= RESULTS ================= */
+
+.result-slide{
+
+    justify-content:
+    flex-start;
+
+    padding-top:35px;
+
+    overflow-y:auto;
+}
+
+.result-title{
+
+    text-align:center;
+
+    margin-bottom:25px;
+}
+
+.result-title h2{
+
+    font-size:34px;
+}
+
+.result-title p{
+
+    color:var(--muted);
+}
+
+.dashboard{
+
+    max-width:1000px;
+
+    width:100%;
+
+    margin:
+    0 auto 25px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:13px;
+}
+
+.dashboard-card{
+
+    background:white;
+
+    padding:18px;
+
+    border:
+    1px solid var(--border);
+
+    border-radius:16px;
+}
+
+.dashboard-card span{
+
+    color:var(--muted);
+
+    font-size:12px;
+}
+
+.dashboard-card b{
+
+    display:block;
+
+    font-size:24px;
+
+    margin-top:4px;
+}
+
+.results-container{
+
+    max-width:1000px;
+
+    width:100%;
+
+    margin:auto;
+}
+
+/* ================= SCHOLARSHIP CARD ================= */
+
+.scholarship-card{
+
+    background:white;
+
+    border:
+    1px solid var(--border);
+
+    border-left:
+    5px solid var(--primary);
+
+    border-radius:18px;
+
+    padding:22px;
+
+    margin-bottom:15px;
+
+    box-shadow:
+    0 10px 30px
+    rgba(47,49,91,.07);
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:
+    space-between;
+
+    gap:15px;
+}
+
+.scholarship-card h3{
+
+    font-size:20px;
+
+    margin-bottom:5px;
+}
+
+.muted{
+
+    color:var(--muted);
+
+    font-size:14px;
+}
+
+.match{
+
+    background:#eaf9f1;
+
+    color:#168153;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    height:max-content;
+}
+
+.amount{
+
+    color:var(--green);
+
+    font-size:19px;
+
+    font-weight:bold;
+
+    margin:10px 0;
+}
+
+.progress-bg{
+
+    height:9px;
+
+    background:#eceef5;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+    margin:
+    7px 0 12px;
+}
+
+.progress{
+
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        var(--primary),
+        #8a62ff
+    );
+}
+
+.reasons{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:7px;
+
+    margin:12px 0;
+}
+
+.reason{
+
+    background:#f6f7fb;
+
+    padding:6px 9px;
+
+    border-radius:8px;
+
+    font-size:12px;
+}
+
+.actions{
+
+    display:flex;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-top:15px;
+}
+
+.action{
+
+    border:0;
+
+    padding:10px 14px;
+
+    border-radius:9px;
+
+    background:#eef0ff;
+
+    color:#4546bd;
+
+    font-weight:bold;
+
+    display:inline-block;
+}
+
+.action.green{
+
+    background:#eaf9f1;
+
+    color:#168153;
+}
+
+.action.apply{
+
+    background:var(--primary);
+
+    color:white;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    rgba(20,22,40,.55);
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    z-index:300;
+}
+
+.modal.open{
+    display:flex;
+}
+
+.modal-box{
+
+    width:100%;
+
+    max-width:520px;
+
+    max-height:85vh;
+
+    overflow:auto;
+
+    background:white;
+
+    padding:28px;
+
+    border-radius:20px;
+}
+
+.close{
+
+    float:right;
+
+    border:0;
+
+    background:#f1f2f7;
+
+    width:34px;
+
+    height:34px;
+
+    border-radius:50%;
+}
+
+/* ================= CHAT ================= */
+
+.chat-button{
+
+    position:fixed;
+
+    right:22px;
+
+    bottom:22px;
+
+    width:58px;
+
+    height:58px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:24px;
+
+    box-shadow:
+    0 10px 25px
+    rgba(91,92,226,.3);
+
+    z-index:200;
+}
+
+.chatbox{
+
+    position:fixed;
+
+    right:22px;
+
+    bottom:92px;
+
+    width:330px;
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 15px 45px
+    rgba(30,32,60,.2);
+
+    display:none;
+
+    z-index:200;
+}
+
+.chatbox.open{
+    display:block;
+}
+
+.chat-header{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:15px;
+
+    font-weight:bold;
+}
+
+.chat-body{
+
+    height:270px;
+
+    padding:14px;
+
+    overflow:auto;
+
+    background:#fafaff;
+}
+
+.message{
+
+    padding:10px 12px;
+
+    border-radius:12px;
+
+    margin-bottom:9px;
+
+    font-size:13px;
+
+    max-width:90%;
+}
+
+.bot{
+
+    background:white;
+
+    border:
+    1px solid var(--border);
+}
+
+.user{
+
+    background:#e8e9ff;
+
+    margin-left:auto;
+}
+
+.chat-input{
+
+    display:flex;
+
+    border-top:
+    1px solid var(--border);
+}
+
+.chat-input input{
+
+    flex:1;
+
+    border:0;
+
+    outline:0;
+
+    padding:12px;
+}
+
+.chat-input button{
+
+    border:0;
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:0 15px;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:
+    translateX(-50%);
+
+    background:#20233a;
+
+    color:white;
+
+    padding:12px 17px;
+
+    border-radius:10px;
+
+    display:none;
+
+    z-index:500;
+}
+
+/* ================= FOCUS ================= */
+
+body.focus .hero-card{
+    display:none;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .nav-links a{
+        display:none;
+    }
+
+    .hero{
+        padding:
+        50px 20px;
+    }
+
+    .hero-card{
+        flex-direction:column;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .dashboard{
+        grid-template-columns:
+        1fr 1fr;
+    }
+}
+
+@media(max-width:550px){
+
+    .hero h1{
+        font-size:40px;
+    }
+
+    .slide{
+        padding:
+        35px 18px;
+    }
+
+    .form-card{
+        padding:23px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .card-top{
+        flex-direction:column;
+    }
+
+    .chatbox{
+        left:12px;
+        right:12px;
+        width:auto;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🎓 ScholarEase
+    </div>
+
+    <div class="nav-links">
+
+        <a
+            href="#"
+            onclick="goToSlide(0);return false;"
+        >
+            Home
+        </a>
+
+        <a
+            href="#"
+            onclick="goToSlide(1);return false;"
+        >
+            Find Benefits
+        </a>
+
+        <button
+            class="nav-btn"
+            onclick="toggleFocus()"
+        >
+            🌙 Focus
+        </button>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= APP ================= -->
+
+<div class="app">
+
+<div
+    class="slides"
+    id="slides"
+>
+
+
+<!-- ==================================================
+HOME
+================================================== -->
+
+<section class="slide hero">
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            SMART BENEFIT DISCOVERY
+        </div>
+
+        <h1>
+
+            Don't search for benefits.
+
+            <br>
+
+            <span>
+                Let them find you.
+            </span>
+
+        </h1>
+
+        <p>
+
+            Tell us a little about yourself and
+            ScholarEase will show scholarships and
+            education benefits that may fit your profile.
+
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="goToSlide(1)"
+        >
+
+            Start My Eligibility Check →
+
+        </button>
+
+
+        <div class="hero-card">
+
+            <div class="hero-stat">
+
+                <b>
+                    🎓 4+
+                </b>
+
+                <span>
+                    Sample Benefits
+                </span>
+
+            </div>
+
+
+            <div class="hero-stat">
+
+                <b>
+                    🎯 Smart
+                </b>
+
+                <span>
+                    Match Score
+                </span>
+
+            </div>
+
+
+            <div class="hero-stat">
+
+                <b>
+                    📄 Simple
+                </b>
+
+                <span>
+                    Document Guide
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+BASIC DETAILS
+================================================== -->
+
+<section class="slide">
+
+<div class="form-wrapper">
+
+
+<div class="progress-top">
+
+<div class="progress-line">
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+1
+</div>
+
+<span>
+Basic
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+2
+</div>
+
+<span>
+Education
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+3
+</div>
+
+<span>
+Preferences
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+4
+</div>
+
+<span>
+Results
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="form-card">
+
+
+<div class="form-title">
+
+<h2>
+👋 Tell us about yourself
+</h2>
+
+<p>
+This will only take a few seconds.
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="field">
+
+<label>
+Your Age
+</label>
+
+<input
+    id="age"
+    type="number"
+    min="1"
+    placeholder="Example: 20"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Your State
+</label>
+
+<select id="state">
+
+<option value="">
+Select State
+</option>
+
+<option value="up">
+Uttar Pradesh
+</option>
+
+<option value="uk">
+Uttarakhand
+</option>
+
+<option value="delhi">
+Delhi
+</option>
+
+<option value="all">
+Other State
+</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+<div class="slide-buttons">
+
+<button
+    class="back-btn"
+    onclick="goToSlide(0)"
+>
+← Back
+</button>
+
+
+<button
+    class="next-btn"
+    onclick="nextFromBasic()"
+>
+Continue →
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+EDUCATION
+================================================== -->
+
+<section class="slide">
+
+<div class="form-wrapper">
+
+
+<div class="progress-top">
+
+<div class="progress-line">
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Basic
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+2
+</div>
+
+<span>
+Education
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+3
+</div>
+
+<span>
+Preferences
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+4
+</div>
+
+<span>
+Results
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="form-card">
+
+
+<div class="form-title">
+
+<h2>
+🎓 Your Education
+</h2>
+
+<p>
+Help us find benefits matching your studies.
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="field">
+
+<label>
+Education Level
+</label>
+
+<select id="education">
+
+<option value="">
+Select Education
+</option>
+
+<option value="12">
+12th
+</option>
+
+<option value="ug">
+Undergraduate
+</option>
+
+<option value="pg">
+Postgraduate
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Category
+</label>
+
+<select id="category">
+
+<option value="">
+Select Category
+</option>
+
+<option value="general">
+General
+</option>
+
+<option value="obc">
+OBC
+</option>
+
+<option value="sc">
+SC
+</option>
+
+<option value="st">
+ST
+</option>
+
+</select>
+
+</div>
+
+
+</div>
+
+
+<div class="slide-buttons">
+
+<button
+    class="back-btn"
+    onclick="goToSlide(1)"
+>
+← Back
+</button>
+
+
+<button
+    class="next-btn"
+    onclick="nextFromEducation()"
+>
+Continue →
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+PREFERENCES
+================================================== -->
+
+<section class="slide">
+
+<div class="form-wrapper">
+
+
+<div class="progress-top">
+
+<div class="progress-line">
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Basic
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Education
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+3
+</div>
+
+<span>
+Preferences
+</span>
+
+</div>
+
+
+<div class="progress-step">
+
+<div class="progress-circle">
+4
+</div>
+
+<span>
+Results
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="form-card">
+
+
+<div class="form-title">
+
+<h2>
+🎯 Almost there!
+</h2>
+
+<p>
+Just one more step to personalize your results.
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="field">
+
+<label>
+Annual Family Income (₹)
+</label>
+
+<input
+    id="income"
+    type="number"
+    min="0"
+    placeholder="Example: 300000"
+>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Academic Performance
+</label>
+
+<select id="marks">
+
+<option value="">
+Select Percentage
+</option>
+
+<option value="90">
+90%+
+</option>
+
+<option value="75">
+75–89%
+</option>
+
+<option value="60">
+60–74%
+</option>
+
+<option value="50">
+Below 60%
+</option>
+
+</select>
+
+</div>
+
+
+<div class="full checkbox">
+
+<input
+    type="checkbox"
+    id="agree"
+>
+
+<span>
+
+I understand this is a hackathon
+prototype and eligibility should be
+verified from official sources.
+
+</span>
+
+</div>
+
+
+</div>
+
+
+<div class="slide-buttons">
+
+<button
+    class="back-btn"
+    onclick="goToSlide(2)"
+>
+← Back
+</button>
+
+
+<button
+    class="next-btn"
+    onclick="findBenefits()"
+>
+
+🎯 Find My Benefits
+
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==================================================
+RESULTS
+================================================== -->
+
+<section class="slide result-slide">
+
+
+<div class="progress-top">
+
+<div class="progress-line">
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Basic
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Education
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Preferences
+</span>
+
+</div>
+
+
+<div class="progress-step active">
+
+<div class="progress-circle">
+✓
+</div>
+
+<span>
+Results
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<div class="result-title">
+
+<h2>
+🎉 Your Best Matches
+</h2>
+
+<p>
+We found benefits that may match your profile.
+</p>
+
+</div>
+
+
+<div class="dashboard">
+
+
+<div class="dashboard-card">
+
+<span>
+Best Eligibility
+</span>
+
+<b id="bestScore">
+—
+</b>
+
+</div>
+
+
+<div class="dashboard-card">
+
+<span>
+Matches Found
+</span>
+
+<b id="matchCount">
+—
+</b>
+
+</div>
+
+
+<div class="dashboard-card">
+
+<span>
+Saved Benefits
+</span>
+
+<b id="savedCount">
+0
+</b>
+
+</div>
+
+
+<div class="dashboard-card">
+
+<span>
+Document Readiness
+</span>
+
+<b>
+75%
+</b>
+
+</div>
+
+
+</div>
+
+
+<div
+    class="results-container"
+    id="resultsContainer"
+>
+</div>
+
+
+<div
+    style="
+    text-align:center;
+    margin:20px 0;
+    "
+>
+
+
+<button
+    class="back-btn"
+    onclick="goToSlide(3)"
+>
+← Change Details
+</button>
+
+
+<button
+    class="next-btn"
+    onclick="goToSlide(0)"
+>
+🏠 Back Home
+</button>
+
+
+</div>
+
+
+</section>
+
+
+</div>
+
+</div>
+
+
+<!-- ================= CHAT ================= -->
+
+<button
+    class="chat-button"
+    onclick="toggleChat()"
+>
+💬
+</button>
+
+
+<div
+    class="chatbox"
+    id="chatbox"
+>
+
+
+<div class="chat-header">
+
+🤖 ScholarEase Assistant
+
+</div>
+
+
+<div
+    class="chat-body"
+    id="chatBody"
+>
+
+<div class="message bot">
+
+Hi! 👋
+
+Ask me about eligibility,
+documents or scholarships.
+
+</div>
+
+</div>
+
+
+<div class="chat-input">
+
+<input
+    id="chatInput"
+    placeholder="Ask something..."
+    onkeydown="
+    if(event.key==='Enter')
+    sendChat()
+    "
+>
+
+
+<button
+    onclick="sendChat()"
+>
+➤
+</button>
+
+</div>
+
+
+</div>
+
+
+<!-- ================= MODAL ================= -->
+
+<div
+    class="modal"
+    id="modal"
+>
+
+
+<div class="modal-box">
+
+
+<button
+    class="close"
+    onclick="closeModal()"
+>
+×
+</button>
+
+
+<div id="modalContent"></div>
+
+
+</div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+</div>
+
+
+<script>
+
+/* ==================================================
+SLIDE SYSTEM
+================================================== */
+
+let currentSlide = 0;
+
+const slides =
+document.getElementById(
+    "slides"
+);
+
+
+function goToSlide(
+    number
+){
+
+    if(
+        number < 0 ||
+        number > 4
+    ){
+
+        return;
+
+    }
+
+
+    currentSlide =
+    number;
+
+
+    slides.style.transform =
+    `translateX(-${number * 100}%)`;
+
+}
+
+
+/* ==================================================
+VALIDATION
+================================================== */
+
+function nextFromBasic(){
+
+    const age =
+    Number(
+        document.getElementById(
+            "age"
+        ).value
+    );
+
+
+    const state =
+    document.getElementById(
+        "state"
+    ).value;
+
+
+    if(!age){
+
+        showToast(
+            "Please enter your age."
+        );
+
+        return;
+
+    }
+
+
+    if(!state){
+
+        showToast(
+            "Please select your state."
+        );
+
+        return;
+
+    }
+
+
+    goToSlide(2);
+
+}
+
+
+function nextFromEducation(){
+
+    const education =
+    document.getElementById(
+        "education"
+    ).value;
+
+
+    const category =
+    document.getElementById(
+        "category"
+    ).value;
+
+
+    if(!education){
+
+        showToast(
+            "Please select your education."
+        );
+
+        return;
+
+    }
+
+
+    if(!category){
+
+        showToast(
+            "Please select your category."
+        );
+
+        return;
+
+    }
+
+
+    goToSlide(3);
+
+}
+
+
+/* ==================================================
+SCHOLARSHIP DATABASE
+================================================== */
+
+const schemes = [
+
+
+{
+
+name:
+"National Student Support",
+
+amount:
+25000,
+
+maxIncome:
+300000,
+
+education:
+["12","ug"],
+
+category:
+[
+"general",
+"obc",
+"sc",
+"st"
+],
+
+states:
+["all"],
+
+minAge:
+16,
+
+maxAge:
+30,
+
+description:
+"Sample education support record for the hackathon prototype.",
+
+documents:
+[
+"Aadhaar Card",
+"Income Certificate",
+"Previous Marksheet",
+"Bank Account"
+],
+
+applyLink:
+"https://scholarships.gov.in/"
+
+},
+
+
+{
+
+name:
+"State Education Assistance",
+
+amount:
+15000,
+
+maxIncome:
+250000,
+
+education:
+["12","ug"],
+
+category:
+[
+"general",
+"obc",
+"sc",
+"st"
+],
+
+states:
+[
+"up",
+"uk",
+"delhi"
+],
+
+minAge:
+16,
+
+maxAge:
+28,
+
+description:
+"Sample state-linked education assistance record.",
+
+documents:
+[
+"Aadhaar Card",
+"Income Certificate",
+"Marksheet",
+"Bank Passbook"
+],
+
+applyLink:
+"https://scholarships.gov.in/"
+
+},
+
+
+{
+
+name:
+"Higher Education Assistance",
+
+amount:
+30000,
+
+maxIncome:
+500000,
+
+education:
+["ug","pg"],
+
+category:
+["all"],
+
+states:
+["all"],
+
+minAge:
+17,
+
+maxAge:
+32,
+
+description:
+"Sample higher education financial assistance record.",
+
+documents:
+[
+"Aadhaar Card",
+"Admission Proof",
+"College ID",
+"Bank Account"
+],
+
+applyLink:
+"https://scholarships.gov.in/"
+
+},
+
+
+{
+
+name:
+"Merit Student Support",
+
+amount:
+20000,
+
+maxIncome:
+400000,
+
+education:
+["12","ug"],
+
+category:
+[
+"general",
+"obc",
+"sc",
+"st"
+],
+
+states:
+["all"],
+
+minAge:
+16,
+
+maxAge:
+26,
+
+description:
+"Sample merit-focused student support record.",
+
+documents:
+[
+"Academic Marksheet",
+"Income Certificate",
+"Aadhaar Card",
+"Bank Details"
+],
+
+applyLink:
+"https://scholarships.gov.in/"
+
+}
+
+];
+
+
+/* ==================================================
+SAVED WALLET
+================================================== */
+
+let results = [];
+
+
+let saved =
+JSON.parse(
+    localStorage.getItem(
+        "scholareaseSaved"
+    ) || "[]"
+);
+
+
+function updateSaved(){
+
+    document.getElementById(
+        "savedCount"
+    ).textContent =
+    saved.length;
+
+}
+
+
+updateSaved();
+
+
+/* ==================================================
+FIND BENEFITS
+================================================== */
+
+function findBenefits(){
+
+    const age =
+    Number(
+        document.getElementById(
+            "age"
+        ).value
+    );
+
+
+    const state =
+    document.getElementById(
+        "state"
+    ).value;
+
+
+    const education =
+    document.getElementById(
+        "education"
+    ).value;
+
+
+    const category =
+    document.getElementById(
+        "category"
+    ).value;
+
+
+    const incomeInput =
+    document.getElementById(
+        "income"
+    ).value;
+
+
+    const income =
+    Number(
+        incomeInput
+    );
+
+
+    const marks =
+    Number(
+        document.getElementById(
+            "marks"
+        ).value
+    );
+
+
+    const agree =
+    document.getElementById(
+        "agree"
+    ).checked;
+
+
+    if(
+        incomeInput === ""
+    ){
+
+        showToast(
+            "Please enter your family income."
+        );
+
+        return;
+
+    }
+
+
+    if(!marks){
+
+        showToast(
+            "Please select your academic performance."
+        );
+
+        return;
+
+    }
+
+
+    if(!agree){
+
+        showToast(
+            "Please accept the prototype notice."
+        );
+
+        return;
+
+    }
+
+
+    results =
+    schemes
+
+    .map(
+        function(scheme){
+
+            let score = 0;
+
+            let reasons = [];
+
+
+            /* AGE */
+
+            if(
+                age >= scheme.minAge &&
+                age <= scheme.maxAge
+            ){
+
+                score += 20;
+
+                reasons.push(
+                    "Age matched"
+                );
+
+            }
+
+
+            /* INCOME */
+
+            if(
+                income <=
+                scheme.maxIncome
+            ){
+
+                score += 30;
+
+                reasons.push(
+                    "Income matched"
+                );
+
+            }
+
+
+            /* EDUCATION */
+
+            if(
+                scheme.education.includes(
+                    education
+                )
+            ){
+
+                score += 20;
+
+                reasons.push(
+                    "Education matched"
+                );
+
+            }
+
+
+            /* CATEGORY */
+
+            if(
+                scheme.category.includes(
+                    "all"
+                ) ||
+
+                scheme.category.includes(
+                    category
+                )
+            ){
+
+                score += 15;
+
+                reasons.push(
+                    "Category matched"
+                );
+
+            }
+
+
+            /* STATE */
+
+            if(
+                scheme.states.includes(
+                    "all"
+                ) ||
+
+                scheme.states.includes(
+                    state
+                )
+            ){
+
+                score += 15;
+
+                reasons.push(
+                    "State matched"
+                );
+
+            }
+
+
+            /* MARKS */
+
+            if(
+                marks >= 75
+            ){
+
+                score =
+                Math.min(
+                    100,
+                    score + 5
+                );
+
+            }
+
+
+            return {
+
+                ...scheme,
+
+                score,
+
+                reasons
+
+            };
+
+        }
+    )
+
+    .filter(
+        function(scheme){
+
+            return scheme.score >= 65;
+
+        }
+    );
+
+
+    renderResults();
+
+
+    goToSlide(4);
+
+}
+
+
+/* ==================================================
+RENDER RESULTS
+================================================== */
+
+function renderResults(){
+
+    const container =
+    document.getElementById(
+        "resultsContainer"
+    );
+
+
+    container.innerHTML =
+    "";
+
+
+    document.getElementById(
+        "matchCount"
+    ).textContent =
+    results.length;
+
+
+    document.getElementById(
+        "bestScore"
+    ).textContent =
+
+    results.length
+
+    ?
+
+    Math.max(
+        ...results.map(
+            x =>
+            x.score
+        )
+    ) + "%"
+
+    :
+
+    "—";
+
+
+    if(
+        results.length === 0
+    ){
+
+        container.innerHTML = `
+
+        <div class="scholarship-card">
+
+            <h3>
+                😔 No strong match found
+            </h3>
+
+            <p
+                class="muted"
+                style="margin-top:8px"
+            >
+
+                We couldn't find a strong
+                sample match.
+
+                Try changing your details
+                or verify other schemes
+                on official portals.
+
+            </p>
+
+        </div>
+
+        `;
+
+        updateSaved();
+
+        return;
+
+    }
+
+
+    results.sort(
+        function(a,b){
+
+            return b.score - a.score;
+
+        }
+    );
+
+
+    results.forEach(
+        function(
+            scheme,
+            index
+        ){
+
+            const isSaved =
+            saved.includes(
+                scheme.name
+            );
+
+
+            const card =
+            document.createElement(
+                "div"
+            );
+
+
+            card.className =
+            "scholarship-card";
+
+
+            card.innerHTML = `
+
+            <div class="card-top">
+
+                <div>
+
+                    <h3>
+
+                        ${
+                            index === 0
+                            ?
+                            "🏆"
+                            :
+                            "🎓"
+                        }
+
+                        ${scheme.name}
+
+                    </h3>
+
+
+                    <p class="muted">
+
+                        ${scheme.description}
+
+                    </p>
+
+                </div>
+
+
+                <div class="match">
+
+                    ${scheme.score}%
+                    MATCH
+
+                </div>
+
+            </div>
+
+
+            <div class="amount">
+
+                💰 Up to ₹
+                ${scheme.amount.toLocaleString("en-IN")}
+                / year
+
+            </div>
+
+
+            <p class="muted">
+
+                Eligibility Strength
+
+            </p>
+
+
+            <div class="progress-bg">
+
+                <div
+                    class="progress"
+                    style="
+                    width:${scheme.score}%;
+                    "
+                ></div>
+
+            </div>
+
+
+            <div class="reasons">
+
+                ${
+                    scheme.reasons
+
+                    .map(
+                        function(reason){
+
+                            return `
+
+                            <span
+                                class="reason"
+                            >
+
+                                ✓ ${reason}
+
+                            </span>
+
+                            `;
+
+                        }
+                    )
+
+                    .join("")
+                }
+
+            </div>
+
+
+            <div class="actions">
+
+
+                <!-- DOCUMENTS -->
+
+                <button
+                    class="action green"
+                    onclick="
+                    showDetails(
+                        '${scheme.name}'
+                    )
+                    "
+                >
+
+                    📄 Documents
+
+                </button>
+
+
+                <!-- SAVE -->
+
+                <button
+                    class="action"
+                    onclick="
+                    toggleSave(
+                        '${scheme.name}'
+                    )
+                    "
+                >
+
+                    ${
+                        isSaved
+                        ?
+                        "❤️ Saved"
+                        :
+                        "♡ Save"
+                    }
+
+                </button>
+
+
+                <!-- APPLY NOW -->
+
+                <a
+                    class="
+                    action
+                    apply
+                    "
+                    href="
+                    ${scheme.applyLink}
+                    "
+                    target="_blank"
+                    rel="
+                    noopener
+                    noreferrer
+                    "
+                >
+
+                    🚀 Apply Now
+
+                </a>
+
+
+            </div>
+
+            `;
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+
+    updateSaved();
+
+}
+
+
+/* ==================================================
+SAVE / UNSAVE
+================================================== */
+
+function toggleSave(
+    name
+){
+
+    if(
+        saved.includes(
+            name
+        )
+    ){
+
+        saved =
+        saved.filter(
+            function(item){
+
+                return item !== name;
+
+            }
+        );
+
+
+        showToast(
+            "Removed from your wallet."
+        );
+
+    }
+
+    else{
+
+        saved.push(
+            name
+        );
+
+
+        showToast(
+            "Saved to Scholarship Wallet ❤️"
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "scholareaseSaved",
+        JSON.stringify(
+            saved
+        )
+    );
+
+
+    renderResults();
+
+}
+
+
+/* ==================================================
+DOCUMENT MODAL
+================================================== */
+
+function showDetails(
+    name
+){
+
+    const scheme =
+    schemes.find(
+        function(item){
+
+            return item.name === name;
+
+        }
+    );
+
+
+    if(!scheme)
+        return;
+
+
+    document.getElementById(
+        "modalContent"
+    ).innerHTML = `
+
+    <h2>
+
+        📄 ${scheme.name}
+
+    </h2>
+
+
+    <p
+        class="muted"
+        style="
+        margin:10px 0 20px;
+        "
+    >
+
+        ${scheme.description}
+
+    </p>
+
+
+    <h3>
+
+        Application Readiness
+
+    </h3>
+
+
+    <div
+        class="progress-bg"
+        style="margin-top:10px"
+    >
+
+        <div
+            class="progress"
+            style="width:75%"
+        ></div>
+
+    </div>
+
+
+    <p>
+
+        <b>
+            75%
+        </b>
+
+        ready
+
+    </p>
+
+
+    <br>
+
+
+    <h3>
+
+        Required Documents
+
+    </h3>
+
+
+    <ul
+        style="
+        margin:
+        12px 0 20px 20px;
+        "
+    >
+
+        ${
+            scheme.documents
+
+            .map(
+                function(doc){
+
+                    return `
+
+                    <li
+                        style="
+                        margin:7px 0;
+                        "
+                    >
+
+                        ☐ ${doc}
+
+                    </li>
+
+                    `;
+
+                }
+            )
+
+            .join("")
+        }
+
+    </ul>
+
+
+    <p class="muted">
+
+        Please verify current eligibility,
+        documents, deadline and application
+        process on the official portal.
+
+    </p>
+
+
+    <br>
+
+
+    <a
+        class="
+        action
+        apply
+        "
+        href="
+        ${scheme.applyLink}
+        "
+        target="_blank"
+        rel="
+        noopener
+        noreferrer
+        "
+    >
+
+        🚀 Go to Official Portal
+
+    </a>
+
+    `;
+
+
+    document.getElementById(
+        "modal"
+    ).classList.add(
+        "open"
+    );
+
+}
+
+
+/* ==================================================
+CLOSE MODAL
+================================================== */
+
+function closeModal(){
+
+    document.getElementById(
+        "modal"
+    ).classList.remove(
+        "open"
+    );
+
+}
+
+
+/* ==================================================
+FOCUS MODE
+================================================== */
+
+function toggleFocus(){
+
+    document.body.classList.toggle(
+        "focus"
+    );
+
+
+    showToast(
+
+        document.body.classList.contains(
+            "focus"
+        )
+
+        ?
+
+        "Focus Mode ON 🌙"
+
+        :
+
+        "Focus Mode OFF ☀️"
+
+    );
+
+}
+
+
+/* ==================================================
+CHAT
+================================================== */
+
+function toggleChat(){
+
+    document.getElementById(
+        "chatbox"
+    ).classList.toggle(
+        "open"
+    );
+
+}
+
+
+function sendChat(){
+
+    const input =
+    document.getElementById(
+        "chatInput"
+    );
+
+
+    const text =
+    input.value.trim();
+
+
+    if(!text)
+        return;
+
+
+    const body =
+    document.getElementById(
+        "chatBody"
+    );
+
+
+    body.innerHTML += `
+
+    <div class="message user">
+
+        ${escapeHTML(text)}
+
+    </div>
+
+    `;
+
+
+    const lower =
+    text.toLowerCase();
+
+
+    let answer =
+
+    "Use the eligibility check to find your best matching sample benefits.";
+
+
+    if(
+        lower.includes(
+            "document"
+        )
+    ){
+
+        answer =
+
+        "Common documents may include Aadhaar, income certificate, marksheet and bank details. Check the exact requirements on the official portal.";
+
+    }
+
+
+    else if(
+
+        lower.includes(
+            "eligible"
+        )
+
+        ||
+
+        lower.includes(
+            "eligibility"
+        )
+
+    ){
+
+        answer =
+
+        "ScholarEase checks age, income, state, education, category and academic performance for a sample match score.";
+
+    }
+
+
+    else if(
+
+        lower.includes(
+            "apply"
+        )
+
+    ){
+
+        answer =
+
+        "Click 🚀 Apply Now on a matching benefit. It opens the official scholarship portal in a new tab.";
+
+    }
+
+
+    else if(
+
+        lower.includes(
+            "scholarship"
+        )
+
+    ){
+
+        answer =
+
+        "Start the eligibility check and ScholarEase will rank the strongest sample scholarship matches.";
+
+    }
+
+
+    body.innerHTML += `
+
+    <div class="message bot">
+
+        ${answer}
+
+    </div>
+
+    `;
+
+
+    body.scrollTop =
+    body.scrollHeight;
+
+
+    input.value =
+    "";
+
+}
+
+
+/* ==================================================
+ESCAPE HTML
+================================================== */
+
+function escapeHTML(
+    text
+){
+
+    return text.replace(
+        /[&<>"']/g,
+
+        function(char){
+
+            return {
+
+                "&":"&amp;",
+                "<":"&lt;",
+                ">":"&gt;",
+                '"':"&quot;",
+                "'":"&#039;"
+
+            }[char];
+
+        }
+    );
+
+}
+
+
+/* ==================================================
+TOAST
+================================================== */
+
+function showToast(
+    message
+){
+
+    const toast =
+    document.getElementById(
+        "toast"
+    );
+
+
+    toast.textContent =
+    message;
+
+
+    toast.style.display =
+    "block";
+
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+
+    window.toastTimer =
+    setTimeout(
+        function(){
+
+            toast.style.display =
+            "none";
+
+        },
+
+        2500
+    );
+
+}
+
+
+/* ==================================================
+MODAL OUTSIDE CLICK
+================================================== */
+
+document
+.getElementById(
+    "modal"
+)
+.addEventListener(
+    "click",
+    function(event){
+
+        if(
+            event.target.id ===
+            "modal"
+        ){
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* INITIAL */
+
+updateSaved();
+
+</script>
+
+</body>
+</html>
